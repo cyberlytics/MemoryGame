@@ -135,6 +135,48 @@ body
     box-shadow: 0 9px #999;
 }
 
+/*Kartenanimation */
+.card:hover .card-back
+{
+    transform: rotateY(-180deg);
+}
+
+.card:hover .card-front
+{
+    transform: rotateY(0);
+}
+
+.card:hover .card_value
+{
+    animation: dance 1s linear infinite 500ms;
+}
+
+#button:hover {background-color: #080770}
+
+#button:active
+{
+    background-color: #080770;
+    box-shadow: 0 5px #666;
+    transform: translateY(4px);
+}
+
+@keyframes dance {
+
+    0%, 100% {
+        transform: rotate(0);
+    }
+    25% {
+        transform: rotate(-30deg);
+
+    }
+    75% {
+        transform: rotate(30deg);
+    }
+}
+
+
+
+
 #containerbutton:hover {background-color: #080770}
 
 #containerbutton:active
