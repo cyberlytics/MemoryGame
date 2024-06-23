@@ -1,5 +1,17 @@
 import themes from "./themes.js";
 let game;
+let socket = new WebSocket("ws://localhost:3000");
+
+function solveCard(card) {
+    socket.send(`{type:'cardSolved', card: ${card}}`);
+}
+
+
+socket.onmessage = function(event) {
+    let message = event.data;
+    console.log(message);
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -316,6 +328,7 @@ class Memory
     /*Card shuffle algorithm*/
     shuffleCards()
     {
+        
         for(let i = this.cardsArray.length -1; i>0; i--)
         {
             let randIndex = Math.floor(Math.random() * (i+1));
