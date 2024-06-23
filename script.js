@@ -1,27 +1,158 @@
+import themes from "./themes.js";
+let game;
 
-class memory
+document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const gameMode = urlParams.get('mode');
+    initGame(gameMode === 'multi');
+});
+
+function loadGameSettings() {
+    return {
+        theme: localStorage.getItem("theme") || "memes",
+        grid: localStorage.getItem("grid") || "6x4",
+        players: localStorage.getItem("players") || "single"
+    };
+}
+
+
+function initGame(isMultiplayer)
 {
-    constructor(cards)
+    //const cards = Array.from(document.getElementsByClassName('card'));
+    game = new Memory(isMultiplayer);
+    game.startGame();
+
+    const restartButton = document.querySelector('.restart-btn');
+    if (restartButton) {
+        restartButton.addEventListener('click', () => game.startGame());
+    }
+
+    //cards.forEach(card => {
+    //    card.addEventListener('click', () => game.flipCard(card));
+    //});
+}
+
+class Memory
+{
+
+    constructor(cards, isMultiplayer)
     {
-        this.cardsArray = cards;
+        this.gameContainer = document.getElementById('game-container');
+        this.cardsArray = [];
+        this.timer = null;
+        this.currentPlayer = 0;
+        this.movesCounter = 0;
+        this.playerScores = [];
+        this.matchedCards = [];
+        this.cardToCheck = null;
+        this.busy = false;
+        this.numberOfPlayers = 1;
+
+        this.isMultiplayer = isMultiplayer;
+        this.numberOfPlayers = isMultiplayer ? 2 : 1;
+        this.currentTheme = null;
     }
 
     /*What to do when the game starts*/
     startGame()
     {
-        this.cardToCheck = null;
+        const settings = loadGameSettings();
+        this.currentTheme = themes[settings.theme];
+        this.grid = settings.grid;
+        this.isMultiplayer = settings.players === "multi";
+        this.setGridCSS();
+        this.createCards();
+        this.setupCards();
+
+        this.numberOfPlayers = this.isMultiplayer ? 2 : 1;
+        this.currentPlayer = 0;
+        this.playerScores = new Array(this.numberOfPlayers).fill(0);
+        this.movesCounter = 0;
         this.matchedCards = [];
         this.busy = true;
 
+        this.updateScoreDisplay();
+        this.updateCurrentPlayerDisplay();
+
         this.shuffleCards();
 
-        setTimeout(() =>
-        {
-            this.shuffleCards();
+        setTimeout(() => {
+            this.hideCards();
             this.busy = false;
+            this.startTimer();
+            this.updatePlayerInfoDisplay();
+        }, 500);
+        this.updatePlayerInfoDisplay();
+    }
 
-        },500);
-        this.hideCards();
+    createCards() {
+        console.log("Creating cards with grid:", this.grid);
+        this.gameContainer.innerHTML = ''; // Leert den Container
+        const [rows, cols] = this.grid.split('x').map(Number);
+        const totalCards = rows * cols;
+
+        console.log("Total cards to create:", totalCards);
+
+        for (let i = 0; i < totalCards; i++) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+            <div class="card-back card-face">
+                <img class="card-back-image" src="${this.currentTheme.cardBack}">
+            </div>
+            <div class="card-front card-face">
+                <img class="card-value" src="">
+            </div>
+        `;
+            this.gameContainer.appendChild(card);
+
+            card.addEventListener('click', () => this.flipCard(card));
+        }
+        this.cardsArray = Array.from(this.gameContainer.getElementsByClassName('card'));
+        console.log("Cards created:", this.cardsArray.length);
+    }
+
+    setupCards() {
+        const [rows, cols] = this.grid.split('x').map(Number);
+        const totalCards = rows * cols;
+        const cardPairs = this.currentTheme.cards.slice(0, totalCards / 2);
+        const gameCards = [...cardPairs, ...cardPairs].sort(() => Math.random() - 0.5);
+
+        this.cardsArray.forEach((card, index) => {
+            const cardFront = card.querySelector('.card-front img');
+            cardFront.src = gameCards[index].image;
+            card.dataset.value = gameCards[index].value;
+        });
+    }
+
+    setGridCSS() {
+        const [rows, cols] = this.grid.split('x').map(Number);
+        this.gameContainer.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+    }
+
+    startTimer()
+    {
+        const minutes = document.querySelector(".minutes");
+        const seconds = document.querySelector(".seconds");
+        let mins = 0; // minutes
+        let secs = 0; // seconds
+
+        /* Sets the game time countdown */
+        this.timer = setInterval(() => {
+            if (secs === 59) {
+                secs = 0;
+                mins++;
+            } else {
+                secs++;
+            }
+
+            minutes.textContent = mins;
+            seconds.textContent = (secs < 10) ? "0" + secs : secs;
+
+            if (!this.isMultiplayer) {
+                this.updateTimeDisplay();
+            }
+        }, 1000);
     }
 
     hideCards()
@@ -34,6 +165,7 @@ class memory
 
     flipCard(card)
     {
+        const moves = document.querySelector(".moves");
         if(this.canFlipCard(card))
         {
             card.classList.add('visible');
@@ -41,6 +173,8 @@ class memory
             if(this.cardToCheck)
             {
                 this.checkForCardMatch(card);
+                this.movesCounter++;
+                moves.textContent = this.movesCounter;
             }
 
             else
@@ -48,11 +182,12 @@ class memory
                 this.cardToCheck = card;
             }
         }
+
     }
 
     getCardType(card)
     {
-        return card.getElementsByClassName('card_value')[0].src;
+        return card.dataset.value;
     }
 
     checkForCardMatch(card)
@@ -71,6 +206,10 @@ class memory
         this.matchedCards.push(card2);
         card1.classList.add('matched');
         card2.classList.add('matched');
+        this.playerScores[this.currentPlayer] += 1;
+        this.updateScoreDisplay();
+        this.updatePlayerInfoDisplay();
+        if(this.matchedCards.length == this.cardsArray.length) this.victory();
     }
 
     cardMismatch(card1, card2)
@@ -79,10 +218,98 @@ class memory
         setTimeout (() =>{
             card1.classList.remove('visible');
             card2.classList.remove('visible');
-            //next player
+            if (this.isMultiplayer) this.switchPlayer();
 
             this.busy = false;
         }, 1000);
+    }
+
+    switchPlayer() {
+        this.currentPlayer = (this.currentPlayer + 1) % this.numberOfPlayers;
+        this.updatePlayerInfoDisplay();
+    }
+
+    updateScoreDisplay() {
+        for (let i = 0; i < this.numberOfPlayers; i++) {
+            const scoreElement = document.getElementById(`player${i+1}Score`);
+            if (scoreElement) scoreElement.textContent = this.playerScores[i];
+        }
+    }
+
+    updateCurrentPlayerDisplay() {
+        const currentPlayerElement = document.getElementById('currentPlayer');
+        if (currentPlayerElement) currentPlayerElement.textContent = `Spieler ${this.currentPlayer + 1}`;
+    }
+
+    updateTimeDisplay() {
+        const minutes = document.querySelector(".minutes").textContent;
+        const seconds = document.querySelector(".seconds").textContent;
+
+        const timeDisplayElement = document.getElementById('timeDisplay');
+        if (timeDisplayElement) timeDisplayElement.textContent = `Zeit: ${minutes}:${seconds}`;
+    }
+
+    updatePlayerInfoDisplay() {
+        const playerInfo = document.getElementById('playerInfo');
+        const timeInfo = document.getElementById('timeInfo');
+        const movesInfo = document.getElementById('movesInfo');
+        if (!playerInfo || !timeInfo || !movesInfo) return;
+
+        playerInfo.innerHTML = '';
+
+        if (this.isMultiplayer) {
+            playerInfo.innerHTML = `<p>Aktueller Spieler: Spieler ${this.currentPlayer + 1}</p>`;
+            for (let i = 0; i < this.numberOfPlayers; i++) {
+                playerInfo.innerHTML += `<p>Spieler ${i + 1} Punkte: ${this.playerScores[i]}</p>`;
+            }
+            timeInfo.style.display = 'none';
+            movesInfo.style.display = 'none';
+        } else {
+            timeInfo.style.display = 'block';
+            movesInfo.style.display = 'block';
+            movesInfo.innerHTML = `<span class="moves">${this.movesCounter}</span> Züge`;
+            this.updateTimeDisplay();
+        }
+    }
+
+    updateResultModal() {
+        if (this.isMultiplayer) {
+            const modal = document.querySelector('.multiplayer-result-modal');
+            const resultTitle = modal.querySelector('.multiplayer-result');
+            const playerResults = modal.querySelector('.player-results');
+
+            let maxScore = Math.max(...this.playerScores);
+            let winners = this.playerScores.reduce((acc, score, index) =>
+                score === maxScore ? acc.concat(index + 1) : acc, []);
+
+            if (winners.length > 1) {
+                resultTitle.textContent = `Unentschieden zwischen Spieler ${winners.join(' und ')}!`;
+            } else {
+                resultTitle.textContent = `Gewinner ist Spieler ${winners[0]}!`;
+            }
+
+            playerResults.innerHTML = this.playerScores.map((score, index) =>
+                `<li>Spieler ${index + 1}: ${score} Paare</li>`
+            ).join('');
+
+            modal.style.display = 'block';
+        } else {
+            const modal = document.querySelector('.single-result-modal');
+            const timeResult = modal.querySelector('.time-result');
+            const movesResult = modal.querySelector('.moves-result');
+
+            const minutes = document.querySelector(".minutes").textContent;
+            const seconds = document.querySelector(".seconds").textContent;
+            timeResult.textContent = `${minutes}:${seconds}`;
+            movesResult.textContent = this.movesCounter;
+
+            modal.style.display = 'block';
+        }
+    }
+
+    victory() {
+        clearInterval(this.timer);
+        this.updateResultModal();
     }
 
 
@@ -101,32 +328,22 @@ class memory
     {
         return !this.busy && !this.matchedCards.includes(card) && card !== this.cardToCheck;
     }
+
 }
 
-function ready()
-{
-
-    let cards = Array.from(document.getElementsByClassName('card'));
-    let game = new memory(cards);
-
-    document.getElementById('startbutton').addEventListener('click', function()
-    {
-        game.startGame();
-
-    });
-
-    cards.forEach(card => {
-        card.addEventListener('click', () => {
-            game.flipCard(card);
-        });
-    });
+function loadCSS(url) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    document.head.appendChild(link);
 }
+loadCSS('styles.css');
 
-if(document.readyState === 'loading')
-{
-    document.addEventListener('DOMContentLoaded', ready());
-}
-else
-{
-    ready();
-}
+
+
+
+
+
+
+class AudioController
+{}

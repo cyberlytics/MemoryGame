@@ -5,489 +5,74 @@
     <title>Memory</title>
     <meta name="viewport" content="width=device-width, initial-scale 1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
-    <link href="styles.css" rel="stylesheet">
-    <script src="script.js" async></script>
+    <link href="styles.css" rel="stylesheet" type="text/css">
+    <script src="script.js" type="module"></script>
+    <script src="themes.js" type="module"></script>
 </head>
 
 <body>
-<h1 class="game-title">Memory Game</h1>
 <div class="overlay-text visible">
 </div>
+<div class="menu-buttons">
+    <button class="btn restart restart-btn">Restart</button>
+    <a href="./index.html">
+        <button class="btn new-game-btn">Back to Main Menu</button>
+    </a>
+</div>
+
 <div class="players-container">
-    <ul class="players-list">
-        <li class="time-div">
-            <h3>Time</h3>
-            <p class="timer"><span class="minutes">0</span>:<span class="seconds">00</span></p>
-        </li>
-        <li class="moves-div">
-            <h3>Moves</h3>
-            <p class="moves">0</p>
-        </li>
-    </ul>
-</div>
-
-<div class="game-container">
-
-    <div class="game-info-container">
-        <div class="game-info">
-            <div>
-                PlaceHolder
-            </div>
-        </div>
-        PlaceHolder2
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/dr_phil.png" alt="pictures/error.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/dr_phil.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/mario.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/mario.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/ali_a.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/ali_a.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/barry.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/barry.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/big_chungus.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/big_chungus.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/crash_bandicoot.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/crash_bandicoot.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/dat_boi.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/dat_boi.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/eiza_gonzalez.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/eiza_gonzalez.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/elf.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/elf.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/flute_guy.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/flute_guy.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/gibby.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/gibby.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/gnome.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/gnome.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/harambe.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/harambe.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/harold.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/harold.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/hotdog.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/hotdog.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/knuckles.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/knuckles.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/laugh_crying.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/laugh_crying.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/logan_paul.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/logan_paul.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/pink_guy.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/pink_guy.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/pyro.png">
-        </div>
-    </div>
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/pyro.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/ricegum.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/ricegum.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/sanic.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/sanic.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/shadow.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/shadow.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/shaquille.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/shaquille.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/smiley.png">
-        </div>
-    </div>
-
-    <div class="card visible">
-        <div class="card-back card-face">
-            <img class="anomaly" src="pictures/anomaly.jpg">
-        </div>
-        <div class="card-front card-face">
-            <img class="card_value" src="pictures/smiley.png">
+    <div id="game-info">
+        <div id="playerInfo"></div>
+        <div id="timeInfo">
+            <span class="timer">
+                <span class="minutes">0</span>:<span class="seconds">00</span>
+            </span>
+        </div>
+        <div id="movesInfo">
+            <span class="moves">0</span> Züge
         </div>
     </div>
 </div>
 
-<div class="backtomenu"><button class="btn btn-mode btn-start" id="startbutton">Start Game</button></div>
+
+<div id="game-container" class="game-container">
+    <!--wird ab sofort dynamisch erzeugt-->
+</div>
+
+<div class="single-result-modal" style="display: none;">
+    <div class="result-container">
+        <h1>Glückwunsch!</h1>
+        <p class="result-subtitle">Spiel beendet! Hier ist dein Ergebnis:</p>
+        <div class="time-container">
+            <p>Verstrichene Zeit</p>
+            <p class="time-result"></p>
+        </div>
+        <div class="moves-container">
+            <p>Züge</p>
+            <p class="moves-result"></p>
+        </div>
+        <div class="button-container">
+            <button class="btn restart result-restart">Neustart</button>
+            <a class="new-game-link" href="./index.html">
+                <button class="btn new-game">Hauptmenü</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="multiplayer-result-modal" style="display: none;">
+    <div class="result-container">
+        <h1 class="multiplayer-result"></h1>
+        <p class="result-subtitle">Spiel beendet! Hier sind die Ergebnisse:</p>
+        <ul class="player-results"></ul>
+        <div class="button-container">
+            <button class="btn restart result-restart">Neustart</button>
+            <a class="new-game-link" href="./index.html">
+                <button class="btn new-game">Hauptmenü</button>
+            </a>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

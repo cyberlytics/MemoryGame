@@ -12,10 +12,43 @@
 }
 
 /*Background Playing Field*/
-body
-{
+body {
+
     margin: 0;
-    background: radial-gradient(yellow, red);
+    background-color: hsla(200,40%,30%,.4);
+    background-image:
+            /*url('https://static.vecteezy.com/system/resources/thumbnails/027/254/720/small_2x/colorful-ink-splash-on-transparent-background-png.png'),*/
+            url('pictures/dragon-balls.png'),
+            url('pictures/dragon-ball-z.png'),
+            url('https://78.media.tumblr.com/8cd0a12b7d9d5ba2c7d26f42c25de99f/tumblr_p7n8kqHMuD1uy4lhuo2_1280.png'),
+            url('https://78.media.tumblr.com/5ecb41b654f4e8878f59445b948ede50/tumblr_p7n8on19cV1uy4lhuo1_1280.png'),
+            /*url('https://78.media.tumblr.com/28bd9a2522fbf8981d680317ccbf4282/tumblr_p7n8kqHMuD1uy4lhuo3_1280.png');*/
+            url('pictures/shenron.png');
+    background-repeat: repeat-x;
+    background-position:
+            0 20%,
+            0 100%,
+            0 50%,
+            0 100%,
+            0 0;
+    background-size:
+            800px,
+            1500px,
+            500px 200px,
+            1000px,
+            400px 260px;
+    animation: 50s para infinite linear;
+}
+
+@keyframes para {
+    100% {
+        background-position:
+                -5000px 20%,
+                -800px 95%,
+                500px 50%,
+                1000px 100%,
+                400px 0;
+    }
 }
 
 
@@ -23,7 +56,8 @@ body
 .game-container
 {
     display: grid;
-    grid-template-columns: repeat(10, auto);
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    /*grid-template-columns: repeat(6, auto);*/
     grid-gap: 10px;
     margin: 50px;
     justify-content: center;
@@ -49,7 +83,10 @@ body
         grid-template-columns: repeat(5, auto);
 
     }
-
+    .card{
+        width: calc((100vw - 60px - 50px) / 4);
+        height: calc(((100vw - 60px - 50px) / 4) * 1.4);
+    }
     .game-info-container
     {
         flex-direction: column;
@@ -57,21 +94,27 @@ body
     }
 }
 
-
-/*Card Layout*/
 .card
 {
-    position: relative;
-    height: 100px;
-    width: 70px;
+    width: calc((100vw - 100px - 50px) / 6); /* 100vw - Gesamtbreite, 100px - Gesamtabstand, 50px - Seitenränder */
+    height: calc(((100vw - 100px - 50px) / 6) * 1.4); /* Aspektverhältnis 5:7 */
+    max-width: 150px; /* oder ein anderer Wert, der Ihnen gefällt */
+    max-height: 210px;
+    /*
+    width: 120px;
+    height: 150px;
     border-radius: 12px;
+    position: relative;
+    */
+
 }
+
 
 .card_value
 {
-    height: 70px;
-    width: 70px;
-    transform: scale(.9);
+    height: 100%;
+    width: 100%;
+    transform: scale(0.7);
 }
 
 .card-front
@@ -90,8 +133,8 @@ body
 
 .anomaly
 {
-    height: 70px;
-    width: 60px;
+    height: 115px;
+    width: 90px;
     border-radius: 10px;
 
 }
@@ -232,7 +275,7 @@ body
 }
 
 .btn-start {
-    width: 100%;
+    width: 20%;
     background: #FDA214;
     font-size: 32px;
 }
@@ -250,3 +293,46 @@ body
     background: #9c0000;
 }
 
+/* Players Score */
+
+.players-score {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 50px;
+}
+
+.player,
+.time-div,
+.moves-div {
+    width: 40%;
+    background: red;
+    color: #ffffff;
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    align-items: center;
+}
+
+.score,
+.moves,
+.timer {
+    font-weight: 500;
+    font-size: 22px;
+}
+
+.player-turn {
+    background: #FDA214;
+    color: #fcfcfc;
+}
+
+.players-list {
+    margin: 50px 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+.time-div {
+    display: flex;
+}
