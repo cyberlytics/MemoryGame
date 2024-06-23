@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    <link href="styles.css" rel="stylesheet" type="text/css">
+    <script src="menu.js" type="module" defer></script>
+    <title>Memory</title>
+</head>
+<body>
+<!-- Menu Screen -->
+<div class="start-screen">
+    <h1>Memory Game</h1>
+    <div class="start-container">
+        <div class="selection-box">
+            <h3>Select Theme</h3>
+            <div class="selection-buttons">
+                <button class="btn btn-mode btn-theme num-theme theme-active" data-value="memes">Theme 1</button>
+                <button class="btn btn-mode btn-theme icon-theme" data-value="icons">Theme 2</button>
+            </div>
+        </div>
+        <div class="selection-box">
+            <h3>Game Mode</h3>
+            <div class="selection-buttons">
+                <button class="btn btn-mode btn-players players-active" data-value="single">SinglePlayer</button>
+                <button class="btn btn-mode btn-players" data-value="multi">MultiPlayer</button>
+            </div>
+        </div>
+        <div class="selection-box">
+            <h3>Grid Size</h3>
+            <div class="selection-buttons">
+                <button class="btn btn-mode btn-grid grid-active" data-value="6x4">6x4</button>
+                <button class="btn btn-mode btn-grid" data-value="6x6">6x6</button>
+            </div>
+        </div>
+        <button id="start-game-button" class="btn btn-mode btn-start">Start Game</button>
+    </div>
+</div>
+
+</body>
+</html>

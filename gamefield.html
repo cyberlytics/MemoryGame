@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Memory</title>
+    <meta name="viewport" content="width=device-width, initial-scale 1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    <link href="styles.css" rel="stylesheet" type="text/css">
+    <script src="script.js" type="module"></script>
+    <script src="themes.js" type="module"></script>
+</head>
+
+<body>
+<div class="overlay-text visible">
+</div>
+<div class="menu-buttons">
+    <button class="btn restart restart-btn">Restart</button>
+    <a href="./index.html">
+        <button class="btn new-game-btn">Back to Main Menu</button>
+    </a>
+</div>
+
+<div class="players-container">
+    <div id="game-info">
+        <div id="playerInfo"></div>
+        <div id="timeInfo">
+            <span class="timer">
+                <span class="minutes">0</span>:<span class="seconds">00</span>
+            </span>
+        </div>
+        <div id="movesInfo">
+            <span class="moves">0</span> Züge
+        </div>
+    </div>
+</div>
+
+
+<div id="game-container" class="game-container">
+    <!--wird ab sofort dynamisch erzeugt-->
+</div>
+
+<div class="single-result-modal" style="display: none;">
+    <div class="result-container">
+        <h1>Glückwunsch!</h1>
+        <p class="result-subtitle">Spiel beendet! Hier ist dein Ergebnis:</p>
+        <div class="time-container">
+            <p>Verstrichene Zeit</p>
+            <p class="time-result"></p>
+        </div>
+        <div class="moves-container">
+            <p>Züge</p>
+            <p class="moves-result"></p>
+        </div>
+        <div class="button-container">
+            <button class="btn restart result-restart">Neustart</button>
+            <a class="new-game-link" href="./index.html">
+                <button class="btn new-game">Hauptmenü</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="multiplayer-result-modal" style="display: none;">
+    <div class="result-container">
+        <h1 class="multiplayer-result"></h1>
+        <p class="result-subtitle">Spiel beendet! Hier sind die Ergebnisse:</p>
+        <ul class="player-results"></ul>
+        <div class="button-container">
+            <button class="btn restart result-restart">Neustart</button>
+            <a class="new-game-link" href="./index.html">
+                <button class="btn new-game">Hauptmenü</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
