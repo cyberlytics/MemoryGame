@@ -56,8 +56,8 @@ body {
 .game-container
 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    /*grid-template-columns: repeat(6, auto);*/
+    /*grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));*/
+    grid-template-columns: repeat(6, auto);
     grid-gap: 10px;
     margin: 50px;
     justify-content: center;
@@ -83,10 +83,6 @@ body {
         grid-template-columns: repeat(5, auto);
 
     }
-    .card{
-        width: calc((100vw - 60px - 50px) / 4);
-        height: calc(((100vw - 60px - 50px) / 4) * 1.4);
-    }
     .game-info-container
     {
         flex-direction: column;
@@ -96,17 +92,13 @@ body {
 
 .card
 {
-    width: calc((100vw - 100px - 50px) / 6); /* 100vw - Gesamtbreite, 100px - Gesamtabstand, 50px - Seitenränder */
-    height: calc(((100vw - 100px - 50px) / 6) * 1.4); /* Aspektverhältnis 5:7 */
-    max-width: 150px; /* oder ein anderer Wert, der Ihnen gefällt */
-    max-height: 210px;
-    /*
+    position: relative;
     width: 120px;
     height: 150px;
     border-radius: 12px;
-    position: relative;
-    */
-
+}
+.card:hover{
+    transform: scale(1.05);
 }
 
 
