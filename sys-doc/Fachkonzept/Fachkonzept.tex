@@ -1,0 +1,177 @@
+\documentclass[conference,a4paper,flushend]{cs-techrep}
+\pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
+\usepackage{caption}
+
+% Class cs-techrep.cls loads biblatex / biber with predefined options
+\addbibresource{embedded.bib}       % its content is declared below, embedded within this tex-file
+\addbibresource{webdev_commons.bib} % includes REST, React, Angular, Vue, Svelte, Docker, AWS-*, Socket.IO, and many more!
+\addbibresource{cpn_all_all.bib}    % includes all previous CyberLytics@OTH-AW technical reports
+
+% ======================================================================
+% EDIT THESE:
+
+\cstechrepAuthorListTex{Alexander Aures, Jason Haydl, Jonathan Venzl}
+\cstechrepAuthorListBib{Alexander Aures and Jason Haydl and Jonathan Venzl}
+
+% Capitalization: https://capitalizemytitle.com/style/Chicago/
+\cstechrepTitleTex{Fachkonzept für die Projektarbeit in Web-Anwendungsentwicklung}
+ % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
+\cstechrepTitleBib{{\cstechrepTitleTex}}
+
+%\cstechrepDepartment{CyberLytics\-/Lab at the Department of Electrical Engineering, Media and Computer Science}
+\cstechrepDepartment{CyberLytics\-/Lab an der Fakultät Elektrotechnik, Medien und Informatik} % DE
+\cstechrepInstitution{Ostbayerische Technische Hochschule Amberg\-/Weiden}
+%\cstechrepAddress{Amberg, Germany}
+\cstechrepAddress{Amberg, Deutschland} % DE
+%\cstechrepSeries{Technical Reports}
+%\cstechrepLang{english}  % en-US
+\cstechrepLang{ngerman} % DE
+
+% Special remark on babel/csquotes terminology in regard with US-vs-UK:
+% en-US  = [english]/[american]/[usenglish] (+ [canadian])
+% en-UK  =           [british] /[ukenglish] (+ [australian]) <OXFORD>
+% For cs-techrep (like ACM), the recommended english variant is en-US!
+
+% DO NOT DELETE THIS:
+\filecontentsForceExpansion|[] % force command expansion inside a filecontents* environment
+\begin{filecontents*}[overwrite]{selfref.bib}
+    @TECHREPORT{selfref,
+        author = {|cstechrepAuthorListBib},
+        title  = {\cstechrepTitleBib},
+        institution = {\cstechrepInstitution, \cstechrepDepartment},
+        langid  = {|cstechrepLang},
+    }
+\end{filecontents*}
+
+% ======================================================================
+% EDIT THIS:
+
+\begin{filecontents}[overwrite]{embedded.bib}
+@online{mtm,
+    author = {Curtis Gibby},
+    title = {Match the Memory},
+    url = {https://matchthememory.com/},
+    year = {2024}
+}
+@online{pairsone,
+    author = {Max Gorin},
+    title = {Pairs One},
+    url = {https://pairs.one/},
+    year = {2024}
+}
+@online{taiga,
+    author = {David Barragán Merino},
+    title = {Taiga: The free and open-source project management tool},
+    url = {https://taiga.io/},
+    year = {2024}
+}
+\end{filecontents}
+
+\usepackage{fontawesome} % i.a., \faWarning{}
+\usepackage{relsize}     % i.a., \textsmaller{...}
+\usepackage{lipsum}      % for blindtext
+
+% ======================================================================
+
+% cf. https://ctan.org/pkg/acronym
+% Usage:
+% singular, within sentence       = \ac{gui}
+% singular, beginning of sentence = \Ac{gui}
+% plural, within sentence         = \acp{gui}
+% plural, beginning of sentence   = \Acp{gui}
+\begin{acronym}
+    \acro{gui}[GUI]{Graphical User Interface}
+    \acro{ide}[IDE]{Integrated Development Environment}
+\end{acronym}
+
+% https://www.silbentrennung24.de/
+% https://www.hyphenation24.com/
+\hyphenation{block-chain block-chains Ethe-re-um}
+
+\begin{document}
+\selectlanguage{\cstechrepLang}
+
+\maketitle
+
+% A list of IEEE Computer Society appoved keywords can be obtained at
+% http://www.computer.org/mc/keywords/keywords.htm
+
+\section{Einleitung}
+Memory-Spiele gehören zweifellos zu den zeitlosen Klassikern unter den Gesellschaftsspielen, die nicht nur Kinder, sondern auch Erwachsene gleichermaßen begeistern. Mit ihrer einfachen Spielmechanik bieten sie neuen Spielern eine einfache Möglichkeit sich in das Spiel einzuarbeiten. Diese Spiele, die oft aus einem Satz von Karten bestehen, auf denen Bilder oder Symbole abgebildet sind, laden Spieler jeden Alters ein. Dieses Konzept soll um einen Mehrspieler-Modus erweitert werden und die Anzahl der Bilder soll im Vorfeld festlegbar sein. Das Spiel soll in einem modernen Design und Animationen überzeugen. 
+
+\section{Verwandte Arbeiten}
+\subsection{Match The Memory}
+\begin{center}
+    \includegraphics[scale=0.15]{matchthememory.png}
+    \captionof{figure}{Screenshot der Website}
+    \label{fig:meine_abbildung}
+\end{center}
+Match The Memory, erreichbar unter https://matchthememory.com/, ist ein gratis online Memory Spiel mit über 100 verschiedenen Motiven. Ursprünglich im Jahr 2009 von Curtis Gibby als Idee für eine interaktive Weihnachtsgrußkarte entwickelt, ist das Projekt seitdem kontinuierlich gewachsen und hat den aktuellen Stand erreicht. Dazu gibt es auch noch die Möglichkeit mit eigenen Bildern, Videos, Events oder Links sein eigenes Memory Spiel zu erstellen. Bis heute besteht jedoch noch keine Möglichkeit, gemeinsam mit Freunden oder Fremden im Multiplayer-Modus zu spielen.\cite{mtm}
+\subsection{Pairs One}
+\begin{center}
+    \includegraphics[scale=0.15]{pairsone.png}
+    \captionof{figure}{Screenshot der Website}
+    \label{fig:meine_abbildung}
+\end{center}
+Pairs One, erreichbar unter https://pairs.one/, ist ein gratis online Multiplayer Memory Spiel mit über 15 verschiedenen Motiven. Ursprünglich im Jahr 2016 von Max Gorin entwickelt, um seine Tätigkeiten als Web Engineer in einem Showreel zu präsentieren. Darüber hinaus bietet die Website auch die Möglichkeit, gemeinsam mit Freunden oder Fremden zu spielen oder sogar ein vollständig eigenes Spiel zu erstellen.\cite{pairsone}
+
+\section{Anforderungen} % \textbar{} \textquote{Architekturziele}}
+Um sicherzustellen, dass die Architektur und Implementierung bestimmten Anforderungen entsprechen, müssen die folgenden Punkte berücksichtigt werden:
+\begin{itemize}
+\item Server-Client-Architektur: Das Spiel erfordert eine Server-Client-Architektur, um die Kommunikation zwischen den verschiedenen Spielern zu ermöglichen. Der Server verwaltet das Spiel, speichert den Spielzustand und koordiniert die Aktionen der Spieler, während die Clients die Benutzeroberfläche darstellen und Eingaben der Benutzer verarbeiten.
+
+\item Echtzeitkommunikation: Das Spiel benötigt eine Echtzeitkommunikation zwischen den Spielern und dem Server, um Spielzüge zu synchronisieren und Updates in Echtzeit zu übertragen. Dies erfordert die Verwendung von Technologien wie WebSocket oder WebRTC, um eine sichere Kommunikation zu gewährleisten.
+
+\item Anpassbare Motivanzahl: Das Spiel muss die Möglichkeit bieten, die Anzahl der Motive anzupassen, um die Schwierigkeit des Spiels zu variieren. Dies erfordert eine flexible Datenstruktur für die Speicherung der Motive sowie eine entsprechenden Slider oder Button für die Auswahl der Motivanzahl.
+
+\item Authentifizierung und Autorisierung: Um mit Freunden oder Fremden zu spielen, benötigt das Spiel eine Authentifizierung und Autorisierung der Spieler. Dies kann durch die Integration von Benutzerkonten und Authentifizierungsdiensten wie OAuth oder mit öffentlichen Spielräumen.
+\end{itemize}
+
+Es ist wichtig eine klare Trennung zwischen dem Client und dem Server zu schaffen. Dadurch wird die Skalierbarkeit und Wartbarkeit des Systems verbessert. Die Implementierung erfordert außerdem eine Echtzeitkommunikation zwischen dem Client und dem Server, um Spielzüge synchron zu halten und um den aktuellen Spielstatus über alle Spieler hinweg Synchron zu aktualisieren. Dies gewährleistet ein reibungsloses Spielerlebnis.
+
+\section{User-Storys}
+
+Für die Organisation unserer User Stories und das Management nach dem Scrum-Ansatz setzen wir das kostenlose Online-Tool taiga.io ein. Mit dieser Webanwendung können wir problemlos alle Scrum-Rollen wie Entwickler, Scrum Master, Product Owner usw. zuweisen. User Stories können direkt im Backlog erstellt und für jeden Sprint zugewiesen werden.\\
+Um die einzelnen User Stories leichter zu organisieren, können wir Tags vergeben, um sie besser zuzuordnen. Für unser Projekt haben wir uns für die folgenden Tags entschieden: Backend, Frontend, Benutzeroberfläche und Design. Dadurch fällt es den Entwicklern leichter, Aufgaben auszuwählen, die ihren Fähigkeiten und Vorlieben entsprechen. \cite{taiga}
+
+\begin{center}
+    \includegraphics[scale=0.14]{taiga.png}
+    \captionof{figure}{Screenshot des Backlogs}
+\end{center}
+
+\subsection{Backend} %\textbar{} \textquote{Gesamtsystem}}
+Die Entwickler müssen im Backend das Grundgerüst des Spiels implementieren sowie sicherstellen, dass das System testbar ist. Dadurch wird sichergestellt, dass das Spiel und das System stabil läuft und potenzielle Fehler frühzeitig erkannt und behoben werden können.
+\begin{itemize}
+\item Multiplayer Modus
+\item Randomisierte Reihenfolge der Bilder
+\item Hosten der Website auf einem Server
+\item Scoring-System
+\item Testbarkeit der Funktionen
+\end{itemize}
+\subsection{Frontend}
+Um ein optimales Spielerlebnis zu gewährleisten, müssen im Frontend grundlegende Spielmechaniken festgelegt werden können. Dies ermöglicht es den Entwicklern die Spiellogik und Interaktionen gemäß den Erwartungen der Spieler umzusetzen.
+\begin{itemize}
+\item Anzahl der Kartenpaare festlegbar
+\item Lokaler Einzelspieler Modus
+\end{itemize}
+\subsection{Design | User-Interface}
+Um den Endanwendern ein optimales Spielerlebnis zu bieten, sind bestimmte Designelemente und Menüs unerlässlich. Dadurch kann der Nutzer sein Spielerlebnis nach seinen individuellen Wünschen gestalten und anpassen, was zu einer höheren Zufriedenheit und Spielspaß führt.
+\begin{itemize}
+\item Kartenanimation
+\item Gewonnen/Verloren Bildschirm
+\item Spielmenü
+\item Verschiedene Bilddesigns
+\item Themes
+\end{itemize}
+\subsection{Monorepo}
+Die Nutzung eines Monorepos ist sinnvoll um die Entwicklung für Programmierer zu erleichtern. Durch ein Monorepo ist jederzeit ein konsistenter Stand des gesamten Projekts verfügbar, was die Koordination und Zusammenarbeit zwischen den verschiedenen Entwicklern und Modulen erleichtert. \\
+GitLab bietet Tools und Funktionen, die speziell für die Verwaltung von Monorepos entwickelt wurden, was die Implementierung und Verwaltung des Projekts erleichtert und effizienter macht.
+\section{Technisches Konzept}
+Als Techstack haben wir uns für eine HTML JavaScript Lösung entschieden. Das Backend wird von einem Node.js Server mit Express gebildet und stellt damit die Kommunikation zwischen Front- und Backend sicher.
+% ======== References =========
+\sloppy
+\printbibliography[notcategory=selfref]
+\nocite{mtm}
+\nocite{pairsone}
+\nocite{taiga}
+\end{document}
