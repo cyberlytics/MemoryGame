@@ -1,7 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="e6f4f429-0219-4a0f-97ef-b96b8d7d48ad" name="Changes" comment="Add gitignore" />
+    <list default="true" id="e6f4f429-0219-4a0f-97ef-b96b8d7d48ad" name="Changes" comment="Add gitignore">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/gamefield.html" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/gamefield.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/js/menu.js" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/js/menu.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/js/themes.js" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/js/themes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/ali_a.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/ali_a.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/anomaly.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/anomaly.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/barry.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/barry.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/big_chungus.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/big_chungus.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/crash_bandicoot.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/crash_bandicoot.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/dat_boi.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/dat_boi.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/dr_phil.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/dr_phil.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/eiza_gonzalez.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/eiza_gonzalez.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/elf.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/elf.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/flute_guy.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/flute_guy.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/gibby.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/gibby.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/gnome.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/gnome.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/harambe.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/harambe.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/harold.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/harold.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/hotdog.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/hotdog.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/knuckles.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/knuckles.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/laugh_crying.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/laugh_crying.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/logan_paul.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/logan_paul.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/mario.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/mario.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/pepe.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/pepe.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/pink_guy.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/pink_guy.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/pyro.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/pyro.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/ricegum.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/ricegum.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/sanic.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/sanic.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/shadow.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/shadow.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/shaquille.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/shaquille.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/shenron.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/shenron.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/smiley.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/smiley.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/thinking.png" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/pictures/memes/thinking.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sys-src/backend/src/public/stylesheets/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/sys-src/backend/src/public/stylesheets/styles.css" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -10,36 +49,67 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="develop" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/sys-src/backend/src/public/stylesheets/styles.css" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="2hemU4EFSanKawZxTjYoDspgOgF" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "init-backend",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JavaScript Debug.gamefield.html.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.www.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;12-Gamefield-design&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Jason/WebstormProjects/memorygame/sys-src/backend/src/public/pictures/dragonball&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Jason\WebstormProjects\memorygame\sys-src\backend\src\public\pictures\dragonball" />
+      <recent name="C:\Users\Jason\WebstormProjects\memorygame\sys-src\backend\src\public\pictures" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Jason\WebstormProjects\memorygame\sys-src\backend\src\public\pictures\memes" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="www" type="NodeJSConfigurationType" nameIsGenerated="true" path-to-js-file="sys-src/backend/src/bin/www" working-dir="$PROJECT_DIR$">
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-1d06a55b98c1-2e7d6887c066-JavaScript-WS-241.15989.47" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -49,6 +119,8 @@
       <option name="presentableId" value="Default" />
       <updated>1717962930200</updated>
       <workItem from="1717962931307" duration="304000" />
+      <workItem from="1719200021023" duration="10486000" />
+      <workItem from="1719224283515" duration="2559000" />
     </task>
     <task id="LOCAL-00001" summary="Add gitignore">
       <option name="closed" value="true" />
@@ -66,6 +138,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add gitignore" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add gitignore" />
+    <MESSAGE value="Fixed card layout" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed card layout" />
   </component>
 </project>
