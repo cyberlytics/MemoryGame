@@ -1,6 +1,18 @@
 import themes from "./themes.js";
 let game;
 
+class AudioController{
+    constructor()
+    {
+        this.flipSound = new Audio('../sounds/page-flip.wav');
+    }
+
+    flip() {
+        this.flipSound.play();
+    }
+
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const gameMode = urlParams.get('mode');
@@ -39,6 +51,7 @@ class Memory
     {
         this.gameContainer = document.getElementById('game-container');
         this.cardsArray = [];
+        this.audioController = new AudioController();
         this.timer = null;
         this.currentPlayer = 0;
         this.movesCounter = 0;
@@ -168,6 +181,7 @@ class Memory
         const moves = document.querySelector(".moves");
         if(this.canFlipCard(card))
         {
+            this.audioController.flip();
             card.classList.add('visible');
 
             if(this.cardToCheck)
@@ -338,12 +352,3 @@ function loadCSS(url) {
     document.head.appendChild(link);
 }
 loadCSS('styles.css');
-
-
-
-
-
-
-
-class AudioController
-{}

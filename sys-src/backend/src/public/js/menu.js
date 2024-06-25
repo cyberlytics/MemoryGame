@@ -1,12 +1,32 @@
 import themes from './themes.js';
 console.log("Menu.js loaded");
+
+class AudioController
+{
+    constructor()
+    {
+        this.clickButtonSound = new Audio('../sounds/click-1.wav');
+        this.startGameSound = new Audio('../sounds/game-start.mp3');
+    }
+    clickSound()
+    {
+        this.clickButtonSound.play();
+    }
+
+    startSound()
+    {
+        this.startGameSound.play();
+    }
+}
+
+
 document.addEventListener('DOMContentLoaded', () => {
+    const audioController = new AudioController();
     const themeButtons = document.querySelectorAll(".btn-theme");
     const playerButtons = document.querySelectorAll(".btn-players");
     const gridButtons = document.querySelectorAll(".btn-grid");
-    const startButton = document.getElementById("start-game-button");
-
-    let selectedTheme = "memes";
+    const startButton = document.querySelector(".image-button");
+    let selectedTheme = "dragonball";
     let selectedPlayers = "single";
     let selectedGrid = "6x4";
 
@@ -16,19 +36,24 @@ document.addEventListener('DOMContentLoaded', () => {
             activeButton.classList.contains("btn-players") ? "players-active" : "grid-active");
     }
 
-    const themeContainer = document.querySelector('.selection-buttons');
-    Object.keys(themes).forEach((themeKey, index) => {
-        const button = document.createElement('button');
-        button.className = `btn btn-mode btn-theme ${index === 0 ? 'theme-active' : ''}`;
-        button.dataset.value = themeKey;
-        button.textContent = themes[themeKey].name;
-        themeContainer.appendChild(button);
-    });
+    function addSound(elements) {
+        elements.forEach(element => {
+            element.addEventListener('mouseclick', () => audioController.clickSound());
+            element.addEventListener('mouseclick', () => audioController.startSound());
+        });
+    }
+    addSound(themeButtons);
+    addSound(playerButtons);
+    addSound(gridButtons);
+    //addSound(startButton);
+
+
 
     themeButtons.forEach(button => {
         button.addEventListener("click", () => {
             selectedTheme = button.dataset.value;
             updateButtonState(themeButtons, button);
+            audioController.clickSound();
         });
     });
 
@@ -36,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener("click", () => {
             selectedPlayers = button.dataset.value;
             updateButtonState(playerButtons, button);
+            audioController.clickSound();
         });
     });
 
@@ -43,14 +69,26 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener("click", () => {
             selectedGrid = button.dataset.value;
             updateButtonState(gridButtons, button);
+            audioController.clickSound();
         });
     });
 
     startButton.addEventListener("click", () => {
+        startButton.classList.add('clicked');
         localStorage.setItem("theme", selectedTheme);
         localStorage.setItem("grid", selectedGrid);
         localStorage.setItem("players", selectedPlayers);
+        audioController.startSound();
 
-        window.location.href = `gamefield.html?mode=${selectedPlayers}`;
+        startButton.textContent = "Spiel startet...";
+        startButton.disabled = true;
+        setTimeout(leaveMainMenu, 1500);
+
+        //window.location.href = `gamefield.html?mode=${selectedPlayers}`;
     });
+
+    function leaveMainMenu() {
+        window.location.href = `gamefield.html?mode=${selectedPlayers}`;
+    }
 });
+
