@@ -6,7 +6,8 @@ class AudioController
     constructor()
     {
         this.clickButtonSound = new Audio('../sounds/click-1.wav');
-        this.startGameSound = new Audio('../sounds/game-start.mp3');
+        this.startGameSound = new Audio('../sounds/heavy-punch.mp3');
+        this.startMatchSound = new Audio('../sounds/kiblast.mp3');
     }
     clickSound()
     {
@@ -16,6 +17,10 @@ class AudioController
     startSound()
     {
         this.startGameSound.play();
+    }
+    matchSound()
+    {
+        this.startMatchSound.play();
     }
 }
 
@@ -28,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const startButton = document.querySelector(".image-button");
     let selectedTheme = "dragonball";
     let selectedPlayers = "single";
-    let selectedGrid = "6x4";
+    let selectedGrid = "4x6";
 
     function updateButtonState(buttons, activeButton) {
         buttons.forEach(button => button.classList.remove("theme-active", "players-active", "grid-active"));
