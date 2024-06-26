@@ -13,6 +13,33 @@ socket.onmessage = function(event) {
 }
 
 
+class AudioController{
+    constructor()
+    {
+        this.flipSound = new Audio('../sounds/page-flip.wav');
+        this.startMatchSound = new Audio("../sounds/kiblast.mp3");
+        this.startMismatchSound = new Audio('../sounds/mismatch-1.wav');
+        this.startBackgroundSound = new Audio('../sounds/prologue-music.wav');
+        this.startBackgroundSound.volume = 0.1;
+    }
+
+    flip() {
+        this.flipSound.play();
+    }
+    matchSound()
+    {
+        this.startMatchSound.play();
+    }
+    mismatchSound()
+    {
+        this.startMismatchSound.play();
+    }
+    backgroundSound()
+    {
+        this.startBackgroundSound.play();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const gameMode = urlParams.get('mode');
@@ -51,6 +78,7 @@ class Memory
     {
         this.gameContainer = document.getElementById('game-container');
         this.cardsArray = [];
+        this.audioController = new AudioController();
         this.timer = null;
         this.currentPlayer = 0;
         this.movesCounter = 0;
@@ -75,6 +103,7 @@ class Memory
         this.setGridCSS();
         this.createCards();
         this.setupCards();
+        this.audioController.backgroundSound();
 
         this.numberOfPlayers = this.isMultiplayer ? 2 : 1;
         this.currentPlayer = 0;
@@ -180,6 +209,7 @@ class Memory
         const moves = document.querySelector(".moves");
         if(this.canFlipCard(card))
         {
+            this.audioController.flip();
             card.classList.add('visible');
 
             if(this.cardToCheck)
@@ -209,7 +239,7 @@ class Memory
 
         else
             this.cardMismatch(card, this.cardToCheck);
-        this.cardToCheck = null;
+            this.cardToCheck = null;
     }
 
     cardMatch(card1, card2)
@@ -219,6 +249,7 @@ class Memory
         card1.classList.add('matched');
         card2.classList.add('matched');
         this.playerScores[this.currentPlayer] += 1;
+        this.audioController.matchSound();
         this.updateScoreDisplay();
         this.updatePlayerInfoDisplay();
         if(this.matchedCards.length == this.cardsArray.length) this.victory();
@@ -226,6 +257,7 @@ class Memory
 
     cardMismatch(card1, card2)
     {
+        this.audioController.mismatchSound();
         this.busy = true;
         setTimeout (() =>{
             card1.classList.remove('visible');
@@ -236,12 +268,14 @@ class Memory
         }, 1000);
     }
 
-    switchPlayer() {
+    switchPlayer()
+    {
         this.currentPlayer = (this.currentPlayer + 1) % this.numberOfPlayers;
         this.updatePlayerInfoDisplay();
     }
 
-    updateScoreDisplay() {
+    updateScoreDisplay()
+    {
         for (let i = 0; i < this.numberOfPlayers; i++) {
             const scoreElement = document.getElementById(`player${i+1}Score`);
             if (scoreElement) scoreElement.textContent = this.playerScores[i];
@@ -269,14 +303,24 @@ class Memory
 
         playerInfo.innerHTML = '';
 
-        if (this.isMultiplayer) {
-            playerInfo.innerHTML = `<p>Aktueller Spieler: Spieler ${this.currentPlayer + 1}</p>`;
-            for (let i = 0; i < this.numberOfPlayers; i++) {
-                playerInfo.innerHTML += `<p>Spieler ${i + 1} Punkte: ${this.playerScores[i]}</p>`;
+        if (this.isMultiplayer)
+        {
+            for (let i = 0; i < this.numberOfPlayers; i++)
+            {
+                const playerBox = document.createElement('div');
+                playerBox.className = `player-box ${i === this.currentPlayer ? 'active' : ''}`;
+                playerBox.innerHTML = `
+                <h3>Spieler ${i + 1}</h3>
+                <p>Punkte: ${this.playerScores[i]}</p>
+            `;
+                playerInfo.appendChild(playerBox);
             }
             timeInfo.style.display = 'none';
             movesInfo.style.display = 'none';
-        } else {
+        }
+        else
+        {
+            playerInfo.style.display = 'none';
             timeInfo.style.display = 'block';
             movesInfo.style.display = 'block';
             movesInfo.innerHTML = `<span class="moves">${this.movesCounter}</span> Züge`;
@@ -285,7 +329,8 @@ class Memory
     }
 
     updateResultModal() {
-        if (this.isMultiplayer) {
+        if (this.isMultiplayer)
+        {
             const modal = document.querySelector('.multiplayer-result-modal');
             const resultTitle = modal.querySelector('.multiplayer-result');
             const playerResults = modal.querySelector('.player-results');
@@ -294,9 +339,12 @@ class Memory
             let winners = this.playerScores.reduce((acc, score, index) =>
                 score === maxScore ? acc.concat(index + 1) : acc, []);
 
-            if (winners.length > 1) {
+            if (winners.length > 1)
+            {
                 resultTitle.textContent = `Unentschieden zwischen Spieler ${winners.join(' und ')}!`;
-            } else {
+            }
+            else
+            {
                 resultTitle.textContent = `Gewinner ist Spieler ${winners[0]}!`;
             }
 
@@ -305,7 +353,9 @@ class Memory
             ).join('');
 
             modal.style.display = 'block';
-        } else {
+        }
+        else
+        {
             const modal = document.querySelector('.single-result-modal');
             const timeResult = modal.querySelector('.time-result');
             const movesResult = modal.querySelector('.moves-result');
@@ -319,11 +369,11 @@ class Memory
         }
     }
 
-    victory() {
+    victory()
+    {
         clearInterval(this.timer);
         this.updateResultModal();
     }
-
 
     /*Card shuffle algorithm*/
     shuffleCards()
@@ -341,22 +391,13 @@ class Memory
     {
         return !this.busy && !this.matchedCards.includes(card) && card !== this.cardToCheck;
     }
-
 }
 
-function loadCSS(url) {
+function loadCSS(url)
+{
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = url;
     document.head.appendChild(link);
 }
 loadCSS('styles.css');
-
-
-
-
-
-
-
-class AudioController
-{}
