@@ -115,8 +115,45 @@ class Memory
         this.updateScoreDisplay();
         this.updateCurrentPlayerDisplay();
 
-        this.shuffleCards();
+        socket.onopen = (e) => {
+            if (this.isMultiplayer) {
+                socket.send(JSON.stringify({
+                    type: "enqueue",
+                    array: this.cardsArray,
+                    grid: this.grid
+                }))
 
+                socket.onmessage = (event) => {
+                    const data = JSON.parse(event.data);
+                    if (data.type === "matchFound") {
+                        for (let i = 0; i < data.shuffled.length; i++) {
+                            const cardPosition = data.shuffled[i];
+                            this.cardsArray[cardPosition].style.order = (String)(cardPosition);
+                        }
+                    }
+                };
+            } else {
+                socket.send(JSON.stringify({
+                    type: "singlePlayerSet",
+                    lengthCards: this.cardsArray.length,
+                    grid: this.grid
+                }))
+
+                socket.onmessage = (event) => {
+                    const data = JSON.parse(event.data);
+                    if (data.type === "singlePlayerSetResponse") {
+                        for (let i = 0; i < data.shuffled.length; i++) {
+                            const cardPosition = data.shuffled[i];
+                            this.cardsArray[cardPosition].style.order = (String)(cardPosition);
+                        }
+                    }
+                };
+            }
+        };
+        
+        
+
+        
         setTimeout(() => {
             this.hideCards();
             this.busy = false;
@@ -375,17 +412,6 @@ class Memory
         this.updateResultModal();
     }
 
-    /*Card shuffle algorithm*/
-    shuffleCards()
-    {
-        
-        for(let i = this.cardsArray.length -1; i>0; i--)
-        {
-            let randIndex = Math.floor(Math.random() * (i+1));
-            this.cardsArray[randIndex].style.order = i;
-            this.cardsArray[i].style.order = randIndex;
-        }
-    }
 
     canFlipCard(card)
     {
