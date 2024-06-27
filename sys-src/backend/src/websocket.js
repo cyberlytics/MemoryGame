@@ -21,6 +21,7 @@ function setupWebSocket(server) {
                 let matched = false;
 
                 if (msg.type === 'reconnect') {
+                    delete clients[clientId];
                     clientId = msg.clientId;
                     if (clients[clientId]) {
                         clients[clientId].socket = ws;
