@@ -1,32 +1,7 @@
 import themes from "./themes.js";
+import AudioController from './audio.js';
+
 let game;
-
-class AudioController{
-    constructor()
-    {
-        this.flipSound = new Audio('../sounds/page-flip.wav');
-        this.startMatchSound = new Audio("../sounds/kiblast.mp3");
-        this.startMismatchSound = new Audio('../sounds/mismatch-1.wav');
-        this.startBackgroundSound = new Audio('../sounds/prologue-music.wav');
-        this.startBackgroundSound.volume = 0.1;
-    }
-
-    flip() {
-        this.flipSound.play();
-    }
-    matchSound()
-    {
-        this.startMatchSound.play();
-    }
-    mismatchSound()
-    {
-        this.startMismatchSound.play();
-    }
-    backgroundSound()
-    {
-        this.startBackgroundSound.play();
-    }
-}
 
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -42,22 +17,29 @@ function loadGameSettings() {
     };
 }
 
-
 function initGame(isMultiplayer)
 {
-    //const cards = Array.from(document.getElementsByClassName('card'));
     game = new Memory(isMultiplayer);
     game.startGame();
 
     const restartButton = document.querySelector('.restart-btn');
     if (restartButton) {
-        restartButton.addEventListener('click', () => game.startGame());
+        restartButton.addEventListener('click', () => game.restartGame());
     }
-
-    //cards.forEach(card => {
-    //    card.addEventListener('click', () => game.flipCard(card));
-    //});
+    const backButton = document.querySelector('.back-btn');
+    if(backButton)
+        backButton.addEventListener('click', () => game.backToMainMenu());
 }
+/*
+function loadCSS(url)
+{
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    document.head.appendChild(link);
+}
+loadCSS('styles.css');
+ */
 
 class Memory
 {
@@ -91,12 +73,15 @@ class Memory
         this.setGridCSS();
         this.createCards();
         this.setupCards();
+        if (this.timer) {
+            clearInterval(this.timer);
+        }
+        this.audioController.backgroundSoundStop();
         this.audioController.backgroundSound();
-
-        this.numberOfPlayers = this.isMultiplayer ? 2 : 1;
         this.currentPlayer = 0;
-        this.playerScores = new Array(this.numberOfPlayers).fill(0);
         this.movesCounter = 0;
+        this.numberOfPlayers = this.isMultiplayer ? 2 : 1;
+        this.playerScores = new Array(this.numberOfPlayers).fill(0);
         this.matchedCards = [];
         this.busy = true;
 
@@ -114,13 +99,31 @@ class Memory
         this.updatePlayerInfoDisplay();
     }
 
+    //Restart-timer fixed
+    //AudioController-issues fixed
+    restartGame()
+    {
+        this.audioController.backgroundSound();
+        clearInterval(this.timer);
+        this.startGame();
+    }
+
+    backToMainMenu()
+    {
+        this.audioController.backgroundSoundStop();
+        clearInterval(this.timer);
+
+        window.history.pushState({page: 'mainMenu'}, 'Main Menu', 'index.html');
+        window.dispatchEvent(new PopStateEvent('popstate', { state: {page: 'mainMenu'} }));
+    }
+
     createCards() {
         console.log("Creating cards with grid:", this.grid);
         this.gameContainer.innerHTML = ''; // Leert den Container
         const [rows, cols] = this.grid.split('x').map(Number);
         const totalCards = rows * cols;
 
-        console.log("Total cards to create:", totalCards);
+        //console.log("Total cards to create:", totalCards);
 
         for (let i = 0; i < totalCards; i++) {
             const card = document.createElement('div');
@@ -190,6 +193,22 @@ class Memory
             card.classList.remove('visible');
             card.classList.remove('matched');
         });
+    }
+
+    /*Card shuffle algorithm*/
+    shuffleCards()
+    {
+        for(let i = this.cardsArray.length -1; i>0; i--)
+        {
+            let randIndex = Math.floor(Math.random() * (i+1));
+            this.cardsArray[randIndex].style.order = i;
+            this.cardsArray[i].style.order = randIndex;
+        }
+    }
+
+    canFlipCard(card)
+    {
+        return !this.busy && !this.matchedCards.includes(card) && card !== this.cardToCheck;
     }
 
     flipCard(card)
@@ -359,32 +378,8 @@ class Memory
 
     victory()
     {
+        this.audioController.backgroundSoundStop();
         clearInterval(this.timer);
         this.updateResultModal();
     }
-
-    /*Card shuffle algorithm*/
-    shuffleCards()
-    {
-        for(let i = this.cardsArray.length -1; i>0; i--)
-        {
-            let randIndex = Math.floor(Math.random() * (i+1));
-            this.cardsArray[randIndex].style.order = i;
-            this.cardsArray[i].style.order = randIndex;
-        }
-    }
-
-    canFlipCard(card)
-    {
-        return !this.busy && !this.matchedCards.includes(card) && card !== this.cardToCheck;
-    }
 }
-
-function loadCSS(url)
-{
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = url;
-    document.head.appendChild(link);
-}
-loadCSS('styles.css');

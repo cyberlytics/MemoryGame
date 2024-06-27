@@ -1,29 +1,5 @@
-import themes from './themes.js';
-console.log("Menu.js loaded");
-
-class AudioController
-{
-    constructor()
-    {
-        this.clickButtonSound = new Audio('../sounds/click-1.wav');
-        this.startGameSound = new Audio('../sounds/heavy-punch.mp3');
-        this.startMatchSound = new Audio('../sounds/kiblast.mp3');
-    }
-    clickSound()
-    {
-        this.clickButtonSound.play();
-    }
-
-    startSound()
-    {
-        this.startGameSound.play();
-    }
-    matchSound()
-    {
-        this.startMatchSound.play();
-    }
-}
-
+import AudioController from './audio.js';
+//console.log("Menu.js loaded");
 
 document.addEventListener('DOMContentLoaded', () => {
     const audioController = new AudioController();
@@ -47,10 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
             element.addEventListener('mouseclick', () => audioController.startSound());
         });
     }
-    addSound(themeButtons);
-    addSound(playerButtons);
-    addSound(gridButtons);
-    //addSound(startButton);
 
 
 
