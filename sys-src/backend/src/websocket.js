@@ -3,67 +3,88 @@ const {v4: uuidv4} = require('uuid');
 
 function setupWebSocket(server) {
     const clients = {};
-    const queueSmallGrid = {};
-    const queueLargeGrid = {};
-    const ongoing = {};
-
+    const queueSmallGrid = [];
+    const queueLargeGrid = [];
     const wss = new WebSocket.Server({server});
 
     wss.on('connection', function connection(ws) {
         const clientId = uuidv4();
-        clients[clientId] = ws;
+        let opponent;
+        clients[clientId] = {socket: ws, opponent: null};
         console.log(`Client connected: ${clientId}`);
+        ws.send(JSON.stringify({type: 'clientId', clientId: clientId}));
+
 
         ws.on('message', (data) => {
-            let msg = JSON.parse(data);
-            let matched = false;
-            if (msg.type === 'singlePlayerSet') {
-                ws.send(JSON.stringify({type: 'singlePlayerSetResponse', shuffled: shuffle(msg.lengthCards)}));
-            }
+                let msg = JSON.parse(data);
+                let matched = false;
 
-            let opponent;
-            if (msg.type === 'enqueue') {
-                if (msg.grid === '6x4') {
-                    queueSmallGrid.push(clientId);
-                    if (queueSmallGrid.length > 1) {
-                        queueSmallGrid.remove(clientId.indexOf(clientId));
-                        opponent = queueSmallGrid.pop()
-                        ongoing.push([clientId, opponent])
-                        matched = true;
+                if (msg.type === 'reconnect') {
+                    const clientId = msg.clientId;
+                    if (clients[clientId]) {
+                        clients[clientId].socket = ws;
+                        console.log(`Client reconnected: ${clientId}`);
+                    } else {
+                        console.log(`Wrong clientId for reconnect: ${clientId}`);
                     }
                 }
 
-                if (msg.grid === '6x6') {
-                    queueLargeGrid.push(clientId);
-                    if (queueLargeGrid.length > 1) {
-                        queueLargeGrid.remove(clientId.indexOf(clientId));
-                        opponent = queueLargeGrid.pop()
-                        ongoing.push([clientId, opponent])
-                        matched = true;
-                    }
-                }
-
-                if (matched) {
-                    let shuffledCards = shuffle(msg.lengthCards)
+                if (msg.type === 'singlePlayerSet') {
                     ws.send(JSON.stringify({
-                        type: 'matchFound',
-                        opponent: opponent,
-                        shuffled: shuffledCards
-                    }))
+                        type: 'singlePlayerSetResponse',
+                        shuffled: shuffle(parseGridToLength(msg.grid))
+                    }));
+                }
 
-                    clients[opponent].send(JSON.stringify({
-                        type: 'matchFound',
-                        opponent: clientId,
-                        shuffled: shuffledCards
-                    }))
+                if (msg.type === 'enqueue') {
+                    console.log("enqueued")
+                    if (msg.grid === '4x6') {
+                        console.log("enqueued4x6")
+                        if (queueSmallGrid.length > 0) {
+                            opponent = queueSmallGrid.pop()
+                            matched = true;
+                        } else {
+                            queueSmallGrid.push(clientId);
+                        }
+                    }
+
+                    if (msg.grid === '6x6') {
+                        console.log("enqueued6x6")
+                        if (queueLargeGrid.length > 0) {
+                            opponent = queueLargeGrid.pop()
+                            matched = true;
+                        } else {
+                            queueLargeGrid.push(clientId);
+                        }
+                    }
+
+                    if (matched) {
+                        let shuffledCards = shuffle(parseGridToLength(msg.grid));
+                        console.log("Players matched: ", clientId, ' vs. ', opponent, ' playing set: ', shuffledCards);
+                        clients[clientId].opponent = opponent;
+                        ws.send(JSON.stringify({
+                            type: 'matchFound',
+                            opponent: opponent,
+                            shuffled: shuffledCards
+                        }));
+                        let opponentSocket = clients[opponent].socket;
+                        clients[opponent].opponent = clientId;
+                        opponentSocket.send(JSON.stringify({
+                            type: 'matchFound',
+                            opponent: clientId,
+                            shuffled: shuffledCards
+                        }));
+                        console.log('Sent card sets to both players.')
+                    }
+                }
+
+                if (msg.type === 'leaveQueue') {
+                    console.log("Player ", clientId, ' left queue.')
+                    delete queueSmallGrid[clientId];
+                    delete queueLargeGrid[clientId];
                 }
             }
-        });
-
-        ws.on('close', () => {
-            console.log(`Client disconnected: ${clientId}`);
-            delete clients[clientId];
-        });
+        );
     });
 
     return wss;
@@ -76,6 +97,10 @@ function shuffle(length) {
         shuffled[i] = randIndex;
     }
     return shuffled;
+}
+
+function parseGridToLength(gridSize) {
+    return gridSize[0] * gridSize[2];
 }
 
 module.exports = setupWebSocket;

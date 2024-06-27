@@ -1,16 +1,10 @@
 import themes from "./themes.js";
 let game;
-let socket = new WebSocket("ws://localhost:3000");
 
 function solveCard(card) {
     socket.send(`{type:'cardSolved', card: ${card}}`);
 }
 
-
-socket.onmessage = function(event) {
-    let message = event.data;
-    console.log(message);
-}
 
 
 class AudioController{
@@ -41,9 +35,23 @@ class AudioController{
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const clientId = localStorage.getItem('clientId');
     const urlParams = new URLSearchParams(window.location.search);
     const gameMode = urlParams.get('mode');
-    initGame(gameMode === 'multi');
+    if (clientId) {
+        const websocket = new WebSocket('ws://localhost:3000');
+
+        websocket.onopen = function () {
+            websocket.send(JSON.stringify({ type: 'reconnect', clientId: clientId }));
+        };
+
+        websocket.onmessage = function (event) {
+            const message = event.data;
+        };
+        initGame(gameMode === 'multi');
+    } else {
+        window.location.href = 'index.html';
+    }
 });
 
 function loadGameSettings() {
@@ -111,45 +119,13 @@ class Memory
         this.movesCounter = 0;
         this.matchedCards = [];
         this.busy = true;
-
+        let shuffledOrder = JSON.parse(localStorage.getItem("shuffled"));
+        for (let i = 0; i < shuffledOrder.length; i++) {
+            const cardPosition = shuffledOrder[i];
+            this.cardsArray[cardPosition].style.order = (String)(cardPosition);
+        }
         this.updateScoreDisplay();
         this.updateCurrentPlayerDisplay();
-
-        socket.onopen = (e) => {
-            if (this.isMultiplayer) {
-                socket.send(JSON.stringify({
-                    type: "enqueue",
-                    array: this.cardsArray,
-                    grid: this.grid
-                }))
-
-                socket.onmessage = (event) => {
-                    const data = JSON.parse(event.data);
-                    if (data.type === "matchFound") {
-                        for (let i = 0; i < data.shuffled.length; i++) {
-                            const cardPosition = data.shuffled[i];
-                            this.cardsArray[cardPosition].style.order = (String)(cardPosition);
-                        }
-                    }
-                };
-            } else {
-                socket.send(JSON.stringify({
-                    type: "singlePlayerSet",
-                    lengthCards: this.cardsArray.length,
-                    grid: this.grid
-                }))
-
-                socket.onmessage = (event) => {
-                    const data = JSON.parse(event.data);
-                    if (data.type === "singlePlayerSetResponse") {
-                        for (let i = 0; i < data.shuffled.length; i++) {
-                            const cardPosition = data.shuffled[i];
-                            this.cardsArray[cardPosition].style.order = (String)(cardPosition);
-                        }
-                    }
-                };
-            }
-        };
         
         
 

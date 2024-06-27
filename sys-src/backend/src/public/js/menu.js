@@ -34,6 +34,25 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedTheme = "dragonball";
     let selectedPlayers = "single";
     let selectedGrid = "4x6";
+    
+    let websocket = new WebSocket('ws://localhost:3000');
+    websocket.onmessage = function (event) {
+        const message = JSON.parse(event.data);
+        if (message.type === 'clientId') {
+            console.log('ClientId received: ', message.clientId)
+            localStorage.setItem("clientId", message.clientId);
+        }
+        if (message.type === 'singlePlayerSetResponse') {
+            console.log('Cardset received: ', JSON.stringify(message.shuffled));
+            localStorage.setItem("shuffled", JSON.stringify(message.shuffled));
+            setTimeout(leaveMainMenu, 1500);
+        }
+        if (message.type === 'matchFound') {
+            console.log('Match found against: ', message.opponent, ' Cardset: ', JSON.stringify(message.shuffled));
+            localStorage.setItem("shuffled", JSON.stringify(message.shuffled));
+            setTimeout(leaveMainMenu, 1500);
+        }
+    }
 
     function updateButtonState(buttons, activeButton) {
         buttons.forEach(button => button.classList.remove("theme-active", "players-active", "grid-active"));
@@ -79,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     startButton.addEventListener("click", () => {
+        let queueWaiting = document.getElementById("queueWaiting");
         startButton.classList.add('clicked');
         localStorage.setItem("theme", selectedTheme);
         localStorage.setItem("grid", selectedGrid);
@@ -87,9 +107,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         startButton.textContent = "Spiel startet...";
         startButton.disabled = true;
-        setTimeout(leaveMainMenu, 1500);
+        queueWaiting.hidden = false;
 
-        //window.location.href = `gamefield.html?mode=${selectedPlayers}`;
+        if (selectedPlayers === 'single') {
+            websocket.send(JSON.stringify({ type: 'singlePlayerSet', grid: selectedGrid}));
+        } else {
+            websocket.send(JSON.stringify({ type: 'enqueue', grid: selectedGrid }));
+        }
+    });
+
+    document.getElementById('leaveQueueButton').addEventListener('click',() =>{
+        websocket.send(JSON.stringify({ type: 'leaveQueue' }));
+        document.getElementById("queueWaiting").hidden = true;
+        document.querySelector(".image-button").disabled = false;
+        startButton.classList.remove('clicked');
+        startButton.textContent = "Start Game";
     });
 
     function leaveMainMenu() {

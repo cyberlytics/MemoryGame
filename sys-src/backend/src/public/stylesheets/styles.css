@@ -112,7 +112,23 @@ body {
         font-size: 1.5em;
     }
 }
-
+#queueWrapper{
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#queueWaiting{
+    max-width: max-content;
+    box-shadow: 30px 20px 20px #000000;
+    animation: container-grow 600ms forwards;
+    padding: 0.5em;
+    align-items: center;
+    text-align: center;
+    color: white;
+    border-radius: 10px;
+    border-color: black;
+}
 .start-container{
     width: 60%;
     background-color: white;
