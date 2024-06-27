@@ -2,11 +2,28 @@ import themes from "./themes.js";
 import AudioController from './audio.js';
 
 let game;
+let websocket;
+
+
 
 document.addEventListener('DOMContentLoaded', () => {
+    const clientId = localStorage.getItem('clientId');
     const urlParams = new URLSearchParams(window.location.search);
     const gameMode = urlParams.get('mode');
-    initGame(gameMode === 'multi');
+    if (clientId) {
+        websocket = new WebSocket('ws://localhost:3000');
+
+        websocket.onopen = function () {
+            websocket.send(JSON.stringify({ type: 'reconnect', clientId: clientId }));
+        };
+
+        websocket.onmessage = function (event) {
+            const message = event.data;
+        };
+        initGame(gameMode === 'multi');
+    } else {
+        window.location.href = 'index.html';
+    }
 });
 
 function loadGameSettings() {
@@ -84,11 +101,20 @@ class Memory
         this.playerScores = new Array(this.numberOfPlayers).fill(0);
         this.matchedCards = [];
         this.busy = true;
-
+        this.position = localStorage.getItem("position");
+        let shuffledOrder = JSON.parse(localStorage.getItem("shuffled"));
+        for (let i = 0; i < shuffledOrder.length; i++) {
+            const cardPosition = shuffledOrder[i];
+            this.cardsArray[i].style.order = (String)(cardPosition);
+        }
         this.updateScoreDisplay();
         this.updateCurrentPlayerDisplay();
-
-        this.shuffleCards();
+        if (this.isMultiplayer && this.position === 'second'){
+            this.switchPlayer()
+            this.pauseAndWaitField();
+        } 
+        
+        
 
         setTimeout(() => {
             this.hideCards();
@@ -140,7 +166,7 @@ class Memory
 
             card.addEventListener('click', () => this.flipCard(card));
         }
-        this.cardsArray = Array.from(this.gameContainer.getElementsByClassName('card'));
+        this.cardsArray = Array.from(this.gameContainer.getElementsByClassName('card')).sort();
         console.log("Cards created:", this.cardsArray.length);
     }
 
@@ -148,7 +174,7 @@ class Memory
         const [rows, cols] = this.grid.split('x').map(Number);
         const totalCards = rows * cols;
         const cardPairs = this.currentTheme.cards.slice(0, totalCards / 2);
-        const gameCards = [...cardPairs, ...cardPairs].sort(() => Math.random() - 0.5);
+        const gameCards = [...cardPairs, ...cardPairs];
 
         this.cardsArray.forEach((card, index) => {
             const cardFront = card.querySelector('.card-front img');
@@ -195,22 +221,6 @@ class Memory
         });
     }
 
-    /*Card shuffle algorithm*/
-    shuffleCards()
-    {
-        for(let i = this.cardsArray.length -1; i>0; i--)
-        {
-            let randIndex = Math.floor(Math.random() * (i+1));
-            this.cardsArray[randIndex].style.order = i;
-            this.cardsArray[i].style.order = randIndex;
-        }
-    }
-
-    canFlipCard(card)
-    {
-        return !this.busy && !this.matchedCards.includes(card) && card !== this.cardToCheck;
-    }
-
     flipCard(card)
     {
         const moves = document.querySelector(".moves");
@@ -239,27 +249,54 @@ class Memory
         return card.dataset.value;
     }
 
-    checkForCardMatch(card)
-    {
-        if(this.getCardType(card) === this.getCardType(this.cardToCheck))
+    checkForCardMatch(card) {
+        if (this.getCardType(card) === this.getCardType(this.cardToCheck)) {
             this.cardMatch(card, this.cardToCheck);
-
-        else
+            this.playerScores[this.currentPlayer] += 1;
+            this.cardToCheck = null;
+            if (this.isMultiplayer){
+                websocket.send(JSON.stringify({type: 'tookTurn', success: true}))
+            }
+        } else {
             this.cardMismatch(card, this.cardToCheck);
             this.cardToCheck = null;
+            if (this.isMultiplayer){
+                websocket.send(JSON.stringify({type: 'tookTurn', success: false}))
+                this.pauseAndWaitField();
+            }
+        }
     }
 
+    pauseAndWaitField(){
+        let gamefield = document.getElementById('game-container')
+        let waiting = document.getElementById('waiting')
+        gamefield.style.pointerEvents = 'none';
+        waiting.hidden = false;
+        websocket.onmessage = (event) => {
+            const msg = JSON.parse(event.data);
+            if (msg.type === 'yourTurn') {
+                gamefield.style.pointerEvents = 'auto';
+                waiting.hidden = true;
+                this.playerScores[1] = msg.opponentScore;
+                this.switchPlayer();
+            }
+            if (msg.type === 'opponentSolved') {
+                this.playerScores[1] = msg.opponentScore;
+                this.updatePlayerInfoDisplay()
+            }
+        };
+    }
+    
     cardMatch(card1, card2)
     {
         this.matchedCards.push(card1);
         this.matchedCards.push(card2);
         card1.classList.add('matched');
         card2.classList.add('matched');
-        this.playerScores[this.currentPlayer] += 1;
         this.audioController.matchSound();
         this.updateScoreDisplay();
         this.updatePlayerInfoDisplay();
-        if(this.matchedCards.length == this.cardsArray.length) this.victory();
+        if(this.matchedCards.length === this.cardsArray.length) this.victory();
     }
 
     cardMismatch(card1, card2)
@@ -381,5 +418,11 @@ class Memory
         this.audioController.backgroundSoundStop();
         clearInterval(this.timer);
         this.updateResultModal();
+    }
+
+
+    canFlipCard(card)
+    {
+        return !this.busy && !this.matchedCards.includes(card) && card !== this.cardToCheck;
     }
 }
