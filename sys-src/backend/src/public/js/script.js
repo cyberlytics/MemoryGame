@@ -105,7 +105,7 @@ class Memory
         let shuffledOrder = JSON.parse(localStorage.getItem("shuffled"));
         for (let i = 0; i < shuffledOrder.length; i++) {
             const cardPosition = shuffledOrder[i];
-            this.cardsArray[cardPosition].style.order = (String)(cardPosition);
+            this.cardsArray[i].style.order = (String)(cardPosition);
         }
         this.updateScoreDisplay();
         this.updateCurrentPlayerDisplay();
@@ -253,6 +253,7 @@ class Memory
         if (this.getCardType(card) === this.getCardType(this.cardToCheck)) {
             this.cardMatch(card, this.cardToCheck);
             this.playerScores[this.currentPlayer] += 1;
+            this.cardToCheck = null;
             if (this.isMultiplayer){
                 websocket.send(JSON.stringify({type: 'tookTurn', success: true}))
             }
