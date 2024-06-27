@@ -80,11 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         startButton.textContent = "Spiel startet...";
         startButton.disabled = true;
-        queueWaiting.hidden = false;
 
         if (selectedPlayers === 'single') {
             websocket.send(JSON.stringify({ type: 'singlePlayerSet', grid: selectedGrid}));
         } else {
+            queueWaiting.hidden = false;
             websocket.send(JSON.stringify({ type: 'enqueue', grid: selectedGrid }));
         }
     });
