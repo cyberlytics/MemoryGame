@@ -1,4 +1,5 @@
-const themes = {
+const themes =
+    {
     "memes":{
         name: "Memes",
         cardBack: "pictures/memes/anomaly.jpg",
