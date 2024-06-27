@@ -162,7 +162,7 @@ class Memory
 
             card.addEventListener('click', () => this.flipCard(card));
         }
-        this.cardsArray = Array.from(this.gameContainer.getElementsByClassName('card'));
+        this.cardsArray = Array.from(this.gameContainer.getElementsByClassName('card')).sort();
         console.log("Cards created:", this.cardsArray.length);
     }
 
@@ -170,7 +170,7 @@ class Memory
         const [rows, cols] = this.grid.split('x').map(Number);
         const totalCards = rows * cols;
         const cardPairs = this.currentTheme.cards.slice(0, totalCards / 2);
-        const gameCards = [...cardPairs, ...cardPairs].sort(() => Math.random() - 0.5);
+        const gameCards = [...cardPairs, ...cardPairs];
 
         this.cardsArray.forEach((card, index) => {
             const cardFront = card.querySelector('.card-front img');

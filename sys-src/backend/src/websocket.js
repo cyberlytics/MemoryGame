@@ -91,10 +91,11 @@ function setupWebSocket(server) {
 }
 
 function shuffle(length) {
-    let shuffled = new Array(length);
+    console.log('Shuffling..')
+    let shuffled = Array.from({length: length}, (_, i) => i);
     for (let i = 0; i < length; i++) {
-        let randIndex = Math.floor(Math.random() * (i + 1));
-        shuffled[i] = randIndex;
+        let j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
     return shuffled;
 }
