@@ -25,6 +25,7 @@ function setupWebSocket(server) {
                     clientId = msg.clientId;
                     if (clients[clientId]) {
                         clients[clientId].socket = ws;
+                        ws.send(JSON.stringify({type: 'reconnectSuccess'}))
                         console.log(`Client reconnected: ${clientId}`);
                     } else {
                         console.log(`Wrong clientId for reconnect: ${clientId}`);
