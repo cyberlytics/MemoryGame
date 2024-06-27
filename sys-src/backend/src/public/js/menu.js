@@ -43,13 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem("clientId", message.clientId);
         }
         if (message.type === 'singlePlayerSetResponse') {
-            console.log('Cardset received: ', JSON.stringify(message.shuffled));
+            console.log('Cardset received: ', message.shuffled);
             localStorage.setItem("shuffled", JSON.stringify(message.shuffled));
             setTimeout(leaveMainMenu, 1500);
         }
         if (message.type === 'matchFound') {
-            console.log('Match found against: ', message.opponent, ' Cardset: ', JSON.stringify(message.shuffled));
+            console.log('Match found against: ', message.opponent, ' Cardset: ', message.shuffled, ' as ', message.position);
             localStorage.setItem("shuffled", JSON.stringify(message.shuffled));
+            localStorage.setItem("position", message.position);
             setTimeout(leaveMainMenu, 1500);
         }
     }

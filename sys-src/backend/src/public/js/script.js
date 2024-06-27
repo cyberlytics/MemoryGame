@@ -1,9 +1,6 @@
 import themes from "./themes.js";
 let game;
-
-function solveCard(card) {
-    socket.send(`{type:'cardSolved', card: ${card}}`);
-}
+let websocket;
 
 
 
@@ -39,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const gameMode = urlParams.get('mode');
     if (clientId) {
-        const websocket = new WebSocket('ws://localhost:3000');
+        websocket = new WebSocket('ws://localhost:3000');
 
         websocket.onopen = function () {
             websocket.send(JSON.stringify({ type: 'reconnect', clientId: clientId }));
@@ -119,6 +116,7 @@ class Memory
         this.movesCounter = 0;
         this.matchedCards = [];
         this.busy = true;
+        this.position = localStorage.getItem("position");
         let shuffledOrder = JSON.parse(localStorage.getItem("shuffled"));
         for (let i = 0; i < shuffledOrder.length; i++) {
             const cardPosition = shuffledOrder[i];
@@ -126,6 +124,10 @@ class Memory
         }
         this.updateScoreDisplay();
         this.updateCurrentPlayerDisplay();
+        if (this.isMultiplayer && this.position === 'second'){
+            this.switchPlayer()
+            this.pauseAndWaitField();
+        } 
         
         
 
@@ -245,27 +247,53 @@ class Memory
         return card.dataset.value;
     }
 
-    checkForCardMatch(card)
-    {
-        if(this.getCardType(card) === this.getCardType(this.cardToCheck))
+    checkForCardMatch(card) {
+        if (this.getCardType(card) === this.getCardType(this.cardToCheck)) {
             this.cardMatch(card, this.cardToCheck);
-
-        else
+            this.playerScores[this.currentPlayer] += 1;
+            if (this.isMultiplayer){
+                websocket.send(JSON.stringify({type: 'tookTurn', success: true}))
+            }
+        } else {
             this.cardMismatch(card, this.cardToCheck);
             this.cardToCheck = null;
+            if (this.isMultiplayer){
+                websocket.send(JSON.stringify({type: 'tookTurn', success: false}))
+                this.pauseAndWaitField();
+            }
+        }
     }
 
+    pauseAndWaitField(){
+        let gamefield = document.getElementById('game-container')
+        let waiting = document.getElementById('waiting')
+        gamefield.style.pointerEvents = 'none';
+        waiting.hidden = false;
+        websocket.onmessage = (event) => {
+            const msg = JSON.parse(event.data);
+            if (msg.type === 'yourTurn') {
+                gamefield.style.pointerEvents = 'auto';
+                waiting.hidden = true;
+                this.playerScores[1] = msg.opponentScore;
+                this.switchPlayer();
+            }
+            if (msg.type === 'opponentSolved') {
+                this.playerScores[1] = msg.opponentScore;
+                this.updatePlayerInfoDisplay()
+            }
+        };
+    }
+    
     cardMatch(card1, card2)
     {
         this.matchedCards.push(card1);
         this.matchedCards.push(card2);
         card1.classList.add('matched');
         card2.classList.add('matched');
-        this.playerScores[this.currentPlayer] += 1;
         this.audioController.matchSound();
         this.updateScoreDisplay();
         this.updatePlayerInfoDisplay();
-        if(this.matchedCards.length == this.cardsArray.length) this.victory();
+        if(this.matchedCards.length === this.cardsArray.length) this.victory();
     }
 
     cardMismatch(card1, card2)

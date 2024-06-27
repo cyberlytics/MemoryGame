@@ -8,8 +8,9 @@ function setupWebSocket(server) {
     const wss = new WebSocket.Server({server});
 
     wss.on('connection', function connection(ws) {
-        const clientId = uuidv4();
+        let clientId = uuidv4();
         let opponent;
+        let score = 0;
         clients[clientId] = {socket: ws, opponent: null};
         console.log(`Client connected: ${clientId}`);
         ws.send(JSON.stringify({type: 'clientId', clientId: clientId}));
@@ -20,7 +21,7 @@ function setupWebSocket(server) {
                 let matched = false;
 
                 if (msg.type === 'reconnect') {
-                    const clientId = msg.clientId;
+                    clientId = msg.clientId;
                     if (clients[clientId]) {
                         clients[clientId].socket = ws;
                         console.log(`Client reconnected: ${clientId}`);
@@ -65,14 +66,16 @@ function setupWebSocket(server) {
                         ws.send(JSON.stringify({
                             type: 'matchFound',
                             opponent: opponent,
-                            shuffled: shuffledCards
+                            shuffled: shuffledCards,
+                            position: 'first'
                         }));
                         let opponentSocket = clients[opponent].socket;
                         clients[opponent].opponent = clientId;
                         opponentSocket.send(JSON.stringify({
                             type: 'matchFound',
                             opponent: clientId,
-                            shuffled: shuffledCards
+                            shuffled: shuffledCards,
+                            position: 'second'
                         }));
                         console.log('Sent card sets to both players.')
                     }
@@ -82,6 +85,22 @@ function setupWebSocket(server) {
                     console.log("Player ", clientId, ' left queue.')
                     delete queueSmallGrid[clientId];
                     delete queueLargeGrid[clientId];
+                }
+
+                if (msg.type === 'tookTurn') {
+                    console.log("Player ", clientId, ' took turn.')
+                    if (msg.success) {
+                        score += 1;
+                        clients[clients[clientId].opponent].socket.send(JSON.stringify({
+                            type: 'opponentSolved',
+                            opponentScore: score
+                        }))
+                    } else {
+                        clients[clients[clientId].opponent].socket.send(JSON.stringify({
+                            type: 'yourTurn',
+                            opponentScore: score
+                        }))
+                    }
                 }
             }
         );
