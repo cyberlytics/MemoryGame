@@ -4,7 +4,9 @@ import AudioController from './audio.js';
 let game;
 let websocket;
 
-
+document.querySelectorAll('.restart-btn, .back-btn').forEach(btn => {
+    btn.addEventListener('click', () => this.closeResultModal());
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     const clientId = localStorage.getItem('clientId');
@@ -47,6 +49,7 @@ function initGame(isMultiplayer)
     if(backButton)
         backButton.addEventListener('click', () => game.backToMainMenu());
 }
+
 /*
 function loadCSS(url)
 {
@@ -373,11 +376,15 @@ class Memory
     }
 
     updateResultModal() {
+        const modal = document.getElementById('result-modal');
+        const singlePlayerResult = modal.querySelector('.single-player-result');
+        const multiPlayerResult = modal.querySelector('.multi-player-result');
         if (this.isMultiplayer)
         {
-            const modal = document.querySelector('.multiplayer-result-modal');
-            const resultTitle = modal.querySelector('.multiplayer-result');
-            const playerResults = modal.querySelector('.player-results');
+            multiPlayerResult.classList.add('active');
+            singlePlayerResult.classList.remove('active');
+            const resultTitle = multiPlayerResult.querySelector('.multiplayer-result');
+            const playerResults = multiPlayerResult.querySelector('.player-results');
 
             let maxScore = Math.max(...this.playerScores);
             let winners = this.playerScores.reduce((acc, score, index) =>
@@ -396,22 +403,29 @@ class Memory
                 `<li>Spieler ${index + 1}: ${score} Paare</li>`
             ).join('');
 
-            modal.style.display = 'block';
         }
         else
         {
-            const modal = document.querySelector('.single-result-modal');
-            const timeResult = modal.querySelector('.time-result');
-            const movesResult = modal.querySelector('.moves-result');
+            singlePlayerResult.classList.add('active');
+            multiPlayerResult.classList.remove('active');
+
+            const timeResult = singlePlayerResult.querySelector('.time-result');
+            const movesResult = singlePlayerResult.querySelector('.moves-result');
 
             const minutes = document.querySelector(".minutes").textContent;
             const seconds = document.querySelector(".seconds").textContent;
             timeResult.textContent = `${minutes}:${seconds}`;
             movesResult.textContent = this.movesCounter;
-
-            modal.style.display = 'block';
         }
+        setTimeout(() => {
+            modal.classList.add('show');
+        }, 100);
     }
+    closeResultModal() {
+        const modal = document.getElementById('result-modal');
+        modal.classList.remove('show');
+    }
+
 
     victory()
     {
