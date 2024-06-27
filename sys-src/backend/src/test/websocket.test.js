@@ -30,7 +30,8 @@ describe('WebSocket Tests', () => {
         };
         clientSocket.close();
     });
-
+    
+    //INFO: If this fails, comment out beforeAll((done) and start NodeJS manually before running tests
     test('Client receives clientId on connection', (done) => {
         clientSocket.onmessage = (event) => {
             const message = JSON.parse(event.data);
