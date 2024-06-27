@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const gameMode = urlParams.get('mode');
     if (clientId) {
-        websocket = new WebSocket('ws://localhost:3000');
+        websocket = new WebSocket(`ws://${window.location.host}`);
 
         websocket.onopen = function () {
             websocket.send(JSON.stringify({ type: 'reconnect', clientId: clientId }));

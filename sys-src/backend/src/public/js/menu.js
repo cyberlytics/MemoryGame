@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedPlayers = "single";
     let selectedGrid = "4x6";
     
-    let websocket = new WebSocket('ws://localhost:3000');
+    let websocket = new WebSocket(`ws://${window.location.host}`);
     websocket.onmessage = function (event) {
         const message = JSON.parse(event.data);
         if (message.type === 'clientId') {
