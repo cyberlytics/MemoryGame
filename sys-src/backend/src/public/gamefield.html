@@ -44,37 +44,38 @@
     <!--wird ab sofort dynamisch erzeugt-->
 </div>
 
-<div class="single-result-modal" style="display: none;">
-    <div class="result-container">
-        <h1>Glückwunsch!</h1>
-        <p class="result-subtitle">Spiel beendet! Hier ist dein Ergebnis:</p>
-        <div class="time-container">
-            <p>Verstrichene Zeit</p>
-            <p class="time-result"></p>
-        </div>
-        <div class="moves-container">
-            <p>Züge</p>
-            <p class="moves-result"></p>
-        </div>
-        <div class="menu-buttons">
-            <button class="btn restart restart-btn">Restart</button>
-            <a href="index.html">
-                <button class="btn back back-btn">Back to Menu</button>
-            </a>
+<div id="result-modal" class="result-modal">
+    <div class="result-content single-player-result">
+        <div class="result-container">
+            <h1>Glückwunsch!</h1>
+            <p class="result-subtitle">Spiel beendet! Hier ist dein Ergebnis:</p>
+            <div class="time-container">
+                <p>Verstrichene Zeit</p>
+                <p class="time-result"></p>
+            </div>
+            <div class="moves-container">
+                <p>Züge</p>
+                <p class="moves-result"></p>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn restart restart-btn">Restart</button>
+                <a href="index.html">
+                    <button class="btn back back-btn">Back to Main Menu</button>
+                </a>
+            </div>
         </div>
     </div>
-</div>
-
-<div class="multiplayer-result-modal" style="display: none;">
-    <div class="result-container">
-        <h1 class="multiplayer-result"></h1>
-        <p class="result-subtitle">Spiel beendet! Hier sind die Ergebnisse:</p>
-        <ul class="player-results"></ul>
-        <div class="menu-buttons">
-            <button class="btn restart restart-btn">Restart</button>
-            <a href="index.html">
-                <button class="btn back back-btn">Back to Menu</button>
-            </a>
+    <div class="result-content multi-player-result">
+        <div class="result-container">
+            <h1 class="multiplayer-result"></h1>
+            <p class="result-subtitle">Spiel beendet! Hier sind die Ergebnisse:</p>
+            <ul class="player-results"></ul>
+            <div class="menu-buttons">
+                <button class="btn restart restart-btn">Restart</button>
+                <a href="index.html">
+                    <button class="btn back back-btn">Back to Main Menu</button>
+                </a>
+            </div>
         </div>
     </div>
 </div>
