@@ -1,0 +1,11 @@
+\BOOKMARK [1][-]{section.1}{Einleitung}{}% 1
+\BOOKMARK [1][-]{section.2}{Optional:\040Related\040Work\040|\040State\040of\040the\040Art\040|\040Methods\040|\040Data\040Acquisition}{}% 2
+\BOOKMARK [1][-]{section.3}{Architectural\040Goals}{}% 3
+\BOOKMARK [1][-]{section.4}{Architecture\040of\040FancyName\040|\040Results\040|\040Structural\040Design\040|\040Bausteinsicht}{}% 4
+\BOOKMARK [2][-]{subsection.4.1}{Technology\040Stack\040|\040Overall\040System}{section.4}% 5
+\BOOKMARK [2][-]{subsection.4.2}{Presentation\040Tier\040|\040Frontend}{section.4}% 6
+\BOOKMARK [2][-]{subsection.4.3}{Application\040Tier\040|\040Backend\040|\040Anwendungskern}{section.4}% 7
+\BOOKMARK [2][-]{subsection.4.4}{Data\040Tier\040|\040Persistence}{section.4}% 8
+\BOOKMARK [2][-]{subsection.4.5}{Optional:\040Infrastructure\040and\040Deployment\040|\040Distribution\040Perspective\040|\040Verteilungssicht}{section.4}% 9
+\BOOKMARK [1][-]{section.5}{Discussion\040|\040Evaluation\040|\040\040Lessons\040Learned\040|\040Impediments}{}% 10
+\BOOKMARK [1][-]{section.6}{Conclusion\040and\040Future\040Work\040|\040\040Fazit\040und\040Ausblick}{}% 11
